@@ -64,3 +64,4 @@ hv5 --export-latex results_gset && pdflatex -output-directory=results_gset resul
 # 4. Run full unit test suite (29 tests)
 python3 -m unittest discover -s tests -v
 ```
+# hv5-quantum-lab
