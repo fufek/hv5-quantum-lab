@@ -51,12 +51,23 @@ def run_head_to_head(cfg: dict, output_dir: str) -> list[dict]:
     candidates = cfg["initial_candidates"]
     results = []
     per_graph_scores: dict[str, list[int]] = {}
+    per_graph_rows = []
 
     for cand in candidates:
         label = f"{cand['algorithm']} ({json.dumps(cand.get('params', {}), sort_keys=True)})"
         short_name = cand["algorithm"]
         t0 = time.perf_counter()
         mean_score, mean_ratio, rows = evaluate(test_graphs, cand, cfg, "test")
+        for row in rows:
+            per_graph_rows.append({
+                "graph_index": row["graph_index"],
+                "algorithm": short_name,
+                "params": json.dumps(cand.get("params", {}), sort_keys=True),
+                "score": row["score"],
+                "optimum": row["optimum"],
+                "approximation_ratio": row["approximation_ratio"],
+            })
+
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
         scores = [r["score"] for r in rows]
@@ -84,6 +95,16 @@ def run_head_to_head(cfg: dict, output_dir: str) -> list[dict]:
             "p_vs_leader": None,
             "time_ms": elapsed_ms,
         })
+
+    per_graph_path = out / "head_to_head_per_graph.csv"
+    per_graph_fields = [
+        "graph_index", "algorithm", "params",
+        "score", "optimum", "approximation_ratio",
+    ]
+    with per_graph_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=per_graph_fields)
+        writer.writeheader()
+        writer.writerows(per_graph_rows)
 
     n_graphs = len(test_graphs)
     for g_idx in range(n_graphs):

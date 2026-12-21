@@ -33,6 +33,7 @@ def main():
     parser.add_argument("--web", action="store_true")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--export-latex", default="", help="Eksportuj artykul LaTeX (paper.tex) z katalogu --suite")
+    parser.add_argument("--generate-paper", default="", metavar="DIR", help="Generuj kompletny szkic publikacji z katalogu wynikow")
     parser.add_argument("--no-resume", action="store_true", help="Wymus przeliczenie od zera bez wznawiania checkpointu")
     parser.add_argument("--gset-cache", default="data/gset", help="Katalog lokalnego cache dla plikow Gset")
     parser.add_argument("--generate-model", type=str, help="Wygeneruj model (chimera, sherrington_kirkpatrick, triangular_frustrated, number_partitioning, ising_2d, ising_3d)")
@@ -84,6 +85,10 @@ def main():
         from .gen_tools import run_convergence_profile
         cv = run_convergence_profile(args.convergence, args.output)
         print(f"[CLI Convergence] Tabu={cv['series']['tabu_search'][-1]['score']} | SA={cv['series']['simulated_annealing'][-1]['score']} -> {args.output}/convergence_profile.json")
+        return
+    if args.generate_paper:
+        from .manuscript import generate_paper
+        generate_paper(args.generate_paper)
         return
     if args.web:
         start_web_server(port=args.port)
