@@ -3,7 +3,19 @@ from pathlib import Path
 from . import __version__
 
 def _tex_esc(s: str) -> str:
-    return str(s).replace("_", chr(92) + "_")
+    replacements = {
+        chr(92): r"\textbackslash{}",
+        "&": r"\&",
+        "%": r"\%",
+        "$": r"\$",
+        "#": r"\#",
+        "_": r"\_",
+        "{": r"\{",
+        "}": r"\}",
+        "~": r"\textasciitilde{}",
+        "^": r"\textasciicircum{}",
+    }
+    return "".join(replacements.get(c, c) for c in str(s))
 
 def _load_any(out: Path, filename: str):
     p = out / filename
