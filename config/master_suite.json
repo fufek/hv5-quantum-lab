@@ -1,0 +1,61 @@
+{
+  "adaptive_cfg": {
+    "problem": "max_cut",
+    "seed": 42,
+    "vertices": 16,
+    "edge_probability": 0.45,
+    "weight_min": 1,
+    "weight_max": 10,
+    "train_graphs": 12,
+    "test_graphs": 12,
+    "challenge_graphs": 20,
+    "exact_max_vertices": 16,
+    "adaptive_rounds": 2,
+    "workers": 2,
+    "mutation_values": [1, 2, 4, 8],
+    "memory_file": "memory_archive.jsonl",
+    "initial_candidates": [
+      {"algorithm": "greedy", "params": {"randomized": false}},
+      {"algorithm": "grasp", "params": {"iterations": 15, "alpha": 0.25}},
+      {"algorithm": "variable_neighborhood_search", "params": {"iterations": 20, "k_max_neighbors": 4}},
+      {"algorithm": "tabu_search", "params": {"steps": 250, "tenure": 7}}
+    ]
+  },
+  "h2h_cfg": {
+    "problem": "max_cut",
+    "graph_type": "erdos_renyi",
+    "seed": 101,
+    "vertices": 26,
+    "edge_probability": 0.45,
+    "weight_min": 1,
+    "weight_max": 10,
+    "test_graphs": 20,
+    "exact_max_vertices": 14,
+    "workers": 2,
+    "initial_candidates": [
+      {"algorithm": "greedy", "params": {"randomized": false}},
+      {"algorithm": "random_search", "params": {"trials": 100}},
+      {"algorithm": "local_search", "params": {"restarts": 6, "strategy": "first"}},
+      {"algorithm": "grasp", "params": {"iterations": 18, "alpha": 0.25}},
+      {"algorithm": "iterated_local_search", "params": {"iterations": 25, "perturbation_strength": 0.12}},
+      {"algorithm": "variable_neighborhood_search", "params": {"iterations": 25, "k_max_neighbors": 4}},
+      {"algorithm": "simulated_annealing", "params": {"steps": 1500}},
+      {"algorithm": "tabu_search", "params": {"steps": 300, "tenure": 8}},
+      {"algorithm": "genetic_algorithm", "params": {"pop_size": 16, "generations": 25}},
+      {"algorithm": "memetic_algorithm", "params": {"pop_size": 12, "generations": 20}},
+      {"algorithm": "ant_colony_optimization", "params": {"ants": 16, "iterations": 20}}
+    ]
+  },
+  "gset_instances": ["G11", "G1"],
+  "gset_cfg": {
+    "problem": "max_cut",
+    "seed": 42,
+    "exact_max_vertices": 16,
+    "initial_candidates": [
+      {"algorithm": "grasp", "params": {"iterations": 12, "alpha": 0.2}},
+      {"algorithm": "variable_neighborhood_search", "params": {"iterations": 25, "k_max_neighbors": 4}},
+      {"algorithm": "tabu_search", "params": {"steps": 3000, "tenure": 25}},
+      {"algorithm": "simulated_annealing", "params": {"steps": 100000}}
+    ]
+  }
+}

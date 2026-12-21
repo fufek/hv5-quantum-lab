@@ -1,0 +1,15 @@
+{
+  "problem": "max_cut",
+  "seed": 42,
+  "exact_max_vertices": 16,
+  "initial_candidates": [
+    {"algorithm": "greedy", "params": {"randomized": false}},
+    {"algorithm": "simulated_annealing", "params": {"steps": 120000}},
+    {"algorithm": "tabu_search", "params": {"steps": 3500, "tenure": 25}}
+  ],
+  "anytime_profiles": [
+    {"algorithm": "tabu_search", "params": {"steps": 3500, "tenure": 15}},
+    {"algorithm": "tabu_search", "params": {"steps": 3500, "tenure": 35}},
+    {"algorithm": "simulated_annealing", "params": {"steps": 250000}}
+  ]
+}

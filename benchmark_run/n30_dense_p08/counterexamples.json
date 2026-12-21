@@ -1,0 +1,10 @@
+{
+  "selected_candidate": {
+    "algorithm": "tabu_search",
+    "params": {
+      "steps": 200,
+      "tenure": 5
+    }
+  },
+  "worst_observed": []
+}

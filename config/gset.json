@@ -1,0 +1,12 @@
+{
+  "problem": "max_cut",
+  "seed": 42,
+  "exact_max_vertices": 16,
+  "initial_candidates": [
+    {"algorithm": "greedy", "params": {"randomized": false}},
+    {"algorithm": "local_search", "params": {"restarts": 8, "strategy": "first"}},
+    {"algorithm": "iterated_local_search", "params": {"iterations": 40, "perturbation_strength": 0.08}},
+    {"algorithm": "simulated_annealing", "params": {"steps": 120000}},
+    {"algorithm": "tabu_search", "params": {"steps": 3500, "tenure": 25}}
+  ]
+}

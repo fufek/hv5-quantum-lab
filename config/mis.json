@@ -1,0 +1,100 @@
+{
+  "seed": 42,
+  "vertices": 22,
+  "edge_probability": 0.5,
+  "weight_min": 1,
+  "weight_max": 10,
+  "train_graphs": 5,
+  "test_graphs": 30,
+  "challenge_graphs": 5,
+  "exact_max_vertices": 15,
+  "adaptive_rounds": 1,
+  "workers": 2,
+  "mutation_values": [
+    1,
+    2
+  ],
+  "memory_file": "memory_archive.jsonl",
+  "initial_candidates": [
+    {
+      "algorithm": "greedy",
+      "params": {
+        "randomized": false
+      }
+    },
+    {
+      "algorithm": "random_search",
+      "params": {
+        "trials": 80
+      }
+    },
+    {
+      "algorithm": "local_search",
+      "params": {
+        "restarts": 4,
+        "strategy": "first"
+      }
+    },
+    {
+      "algorithm": "iterated_local_search",
+      "params": {
+        "iterations": 25
+      }
+    },
+    {
+      "algorithm": "variable_neighborhood_search",
+      "params": {
+        "iterations": 25
+      }
+    },
+    {
+      "algorithm": "grasp",
+      "params": {
+        "iterations": 20,
+        "alpha": 0.3
+      }
+    },
+    {
+      "algorithm": "simulated_annealing",
+      "params": {
+        "steps": 400
+      }
+    },
+    {
+      "algorithm": "tabu_search",
+      "params": {
+        "steps": 250,
+        "tenure": 7
+      }
+    },
+    {
+      "algorithm": "genetic_algorithm",
+      "params": {
+        "pop_size": 16,
+        "generations": 20
+      }
+    },
+    {
+      "algorithm": "memetic_algorithm",
+      "params": {
+        "pop_size": 12,
+        "generations": 15
+      }
+    },
+    {
+      "algorithm": "ant_colony_optimization",
+      "params": {
+        "ants": 12,
+        "iterations": 15
+      }
+    },
+    {
+      "algorithm": "scatter_search",
+      "params": {
+        "ref_size": 8,
+        "iterations": 12
+      }
+    }
+  ],
+  "problem": "mis"
+}

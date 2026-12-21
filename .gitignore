@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+archive_runs/
+web_run_output/
+run_v*/
+cli_*/
+example_run/
+quantum_master_report/*.aux
+quantum_master_report/*.log

@@ -1,0 +1,1 @@
+{"problem": "mis", "seed": 42, "exact_max_vertices": 16, "initial_candidates": [{"algorithm": "greedy", "params": {}}, {"algorithm": "ant_colony_optimization", "params": {"ants": 12, "iterations": 15}}, {"algorithm": "tabu_search", "params": {"steps": 150, "tenure": 5}}]}

@@ -1,0 +1,26 @@
+{
+  "problem": "mis",
+  "graph_type": "erdos_renyi",
+  "seed": 77,
+  "vertices": 28,
+  "edge_probability": 0.35,
+  "weight_min": 1,
+  "weight_max": 1,
+  "train_graphs": 5,
+  "test_graphs": 30,
+  "challenge_graphs": 5,
+  "exact_max_vertices": 14,
+  "adaptive_rounds": 1,
+  "workers": 2,
+  "mutation_values": [1, 2],
+  "memory_file": "memory_archive.jsonl",
+  "initial_candidates": [
+    {"algorithm": "greedy", "params": {"randomized": false}},
+    {"algorithm": "random_search", "params": {"trials": 150}},
+    {"algorithm": "local_search", "params": {"restarts": 8, "strategy": "first"}},
+    {"algorithm": "simulated_annealing", "params": {"steps": 400}},
+    {"algorithm": "tabu_search", "params": {"steps": 250, "tenure": 6}},
+    {"algorithm": "genetic_algorithm", "params": {"pop_size": 28, "generations": 40}},
+    {"algorithm": "memetic_algorithm", "params": {"pop_size": 16, "generations": 20}}
+  ]
+}

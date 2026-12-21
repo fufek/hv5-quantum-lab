@@ -1,0 +1,33 @@
+{
+  "problem": "coloring",
+  "graph_type": "erdos_renyi",
+  "seed": 101,
+  "vertices": 24,
+  "edge_probability": 0.45,
+  "weight_min": 1,
+  "weight_max": 1,
+  "train_graphs": 8,
+  "test_graphs": 25,
+  "challenge_graphs": 10,
+  "exact_max_vertices": 14,
+  "adaptive_rounds": 0,
+  "workers": 2,
+  "mutation_values": [
+    1,
+    2,
+    4
+  ],
+  "memory_file": "memory_archive.jsonl",
+  "initial_candidates": [
+    {
+      "algorithm": "memetic_algorithm",
+      "params": {
+        "pop_size": 14,
+        "generations": 32
+      }
+    }
+  ],
+  "tuned_from_version": "0.9.0",
+  "tuned_train_score": 19.0,
+  "tuned_test_score": 18.92
+}

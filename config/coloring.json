@@ -1,0 +1,26 @@
+{
+  "problem": "coloring",
+  "graph_type": "erdos_renyi",
+  "seed": 101,
+  "vertices": 24,
+  "edge_probability": 0.45,
+  "weight_min": 1,
+  "weight_max": 1,
+  "train_graphs": 8,
+  "test_graphs": 25,
+  "challenge_graphs": 10,
+  "exact_max_vertices": 14,
+  "adaptive_rounds": 2,
+  "workers": 2,
+  "mutation_values": [1, 2, 4],
+  "memory_file": "memory_archive.jsonl",
+  "initial_candidates": [
+    {"algorithm": "greedy", "params": {"randomized": false}},
+    {"algorithm": "random_search", "params": {"trials": 150}},
+    {"algorithm": "local_search", "params": {"restarts": 8, "strategy": "first"}},
+    {"algorithm": "simulated_annealing", "params": {"steps": 400}},
+    {"algorithm": "tabu_search", "params": {"steps": 250, "tenure": 6}},
+    {"algorithm": "genetic_algorithm", "params": {"pop_size": 24, "generations": 35}},
+    {"algorithm": "memetic_algorithm", "params": {"pop_size": 14, "generations": 18}}
+  ]
+}

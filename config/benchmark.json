@@ -1,0 +1,35 @@
+{
+  "base_config": {
+    "seed": 42,
+    "vertices": 14,
+    "edge_probability": 0.5,
+    "weight_min": 1,
+    "weight_max": 10,
+    "train_graphs": 12,
+    "test_graphs": 12,
+    "challenge_graphs": 20,
+    "exact_max_vertices": 15,
+    "adaptive_rounds": 3,
+    "workers": 2,
+    "mutation_values": [1, 2, 4, 8],
+    "memory_file": "memory_archive.jsonl",
+    "initial_candidates": [
+      {"algorithm": "greedy", "params": {"randomized": false}},
+      {"algorithm": "local_search", "params": {"restarts": 4, "strategy": "first"}},
+      {"algorithm": "simulated_annealing", "params": {"steps": 300}},
+      {"algorithm": "tabu_search", "params": {"steps": 200, "tenure": 5}},
+      {"algorithm": "genetic_algorithm", "params": {"pop_size": 24, "generations": 35}}
+    ]
+  },
+  "scenarios": [
+    {"name": "n14_sparse_p02", "vertices": 14, "edge_probability": 0.2},
+    {"name": "n14_med_p05",    "vertices": 14, "edge_probability": 0.5},
+    {"name": "n14_dense_p08",  "vertices": 14, "edge_probability": 0.8},
+    {"name": "n30_sparse_p02", "vertices": 30, "edge_probability": 0.2},
+    {"name": "n30_med_p05",    "vertices": 30, "edge_probability": 0.5},
+    {"name": "n30_dense_p08",  "vertices": 30, "edge_probability": 0.8},
+    {"name": "n50_sparse_p02", "vertices": 50, "edge_probability": 0.2},
+    {"name": "n50_med_p05",    "vertices": 50, "edge_probability": 0.5},
+    {"name": "n50_dense_p08",  "vertices": 50, "edge_probability": 0.8}
+  ]
+}

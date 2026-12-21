@@ -1,0 +1,16 @@
+{
+  "version": "0.5.0",
+  "selected_candidate": {
+    "algorithm": "tabu_search",
+    "params": {
+      "steps": 200,
+      "tenure": 5
+    }
+  },
+  "training_mean_score": 97.91666666666667,
+  "test_mean_score": 78.33333333333333,
+  "test_mean_approximation_ratio": 0.9976355820105821,
+  "adaptive_candidates_evaluated": 11,
+  "challenge_instances": 20,
+  "worst_observed_ratio": 0.9358974358974359
+}

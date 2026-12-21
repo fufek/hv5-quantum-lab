@@ -1,0 +1,7 @@
+rank,algorithm,params,label,mean_score,std_score,min_score,max_score,mean_ratio,std_ratio,exact_optimum_hits,total_graphs,wins,time_ms
+1,tabu_search,"{""steps"": 250, ""tenure"": 6}","tabu_search ({""steps"": 250, ""tenure"": 6})",445.4,35.227,358,518,,,,30,30,111.25
+2,local_search,"{""restarts"": 8, ""strategy"": ""first""}","local_search ({""restarts"": 8, ""strategy"": ""first""})",442.433,36.128,356,518,,,,30,19,42.27
+3,genetic_algorithm,"{""generations"": 45, ""pop_size"": 28}","genetic_algorithm ({""generations"": 45, ""pop_size"": 28})",438.6,37.127,351,508,,,,30,12,317.6
+4,simulated_annealing,"{""steps"": 400}","simulated_annealing ({""steps"": 400})",435.233,36.591,339,497,,,,30,7,24.85
+5,greedy,"{""randomized"": false}","greedy ({""randomized"": false})",411.533,36.052,338,479,,,,30,0,14.03
+6,random_search,"{""trials"": 100}","random_search ({""trials"": 100})",389.533,36.758,319,465,,,,30,0,43.44

@@ -1,0 +1,126 @@
+{
+  "adaptive_cfg": {
+    "seed": 42,
+    "vertices": 14,
+    "edge_probability": 0.45,
+    "weight_min": 1,
+    "weight_max": 10,
+    "train_graphs": 12,
+    "test_graphs": 12,
+    "challenge_graphs": 20,
+    "exact_max_vertices": 15,
+    "adaptive_rounds": 2,
+    "workers": 2,
+    "mutation_values": [
+      1,
+      2,
+      4
+    ],
+    "memory_file": "mem.jsonl",
+    "initial_candidates": [
+      {
+        "algorithm": "greedy",
+        "params": {
+          "randomized": false
+        }
+      },
+      {
+        "algorithm": "local_search",
+        "params": {
+          "restarts": 4,
+          "strategy": "first"
+        }
+      },
+      {
+        "algorithm": "tabu_search",
+        "params": {
+          "steps": 150,
+          "tenure": 7
+        }
+      },
+      {
+        "algorithm": "simulated_annealing",
+        "params": {
+          "steps": 300
+        }
+      }
+    ]
+  },
+  "h2h_cfg": {
+    "seed": 100,
+    "vertices": 20,
+    "edge_probability": 0.5,
+    "weight_min": 1,
+    "weight_max": 10,
+    "test_graphs": 15,
+    "exact_max_vertices": 14,
+    "workers": 2,
+    "initial_candidates": [
+      {
+        "algorithm": "greedy",
+        "params": {
+          "randomized": false
+        }
+      },
+      {
+        "algorithm": "local_search",
+        "params": {
+          "restarts": 4,
+          "strategy": "first"
+        }
+      },
+      {
+        "algorithm": "tabu_search",
+        "params": {
+          "steps": 150,
+          "tenure": 7
+        }
+      },
+      {
+        "algorithm": "simulated_annealing",
+        "params": {
+          "steps": 300
+        }
+      },
+      {
+        "algorithm": "memetic_algorithm",
+        "params": {
+          "pop_size": 10,
+          "generations": 12
+        }
+      },
+      {
+        "algorithm": "ant_colony_optimization",
+        "params": {
+          "ants": 10,
+          "iterations": 12
+        }
+      }
+    ]
+  },
+  "gset_cfg": {
+    "instances": [
+      "G11",
+      "G12"
+    ],
+    "initial_candidates": [
+      {
+        "algorithm": "tabu_search",
+        "params": {
+          "steps": 800,
+          "tenure": 12
+        }
+      },
+      {
+        "algorithm": "simulated_annealing",
+        "params": {
+          "steps": 15000
+        }
+      }
+    ]
+  },
+  "gset_instances": [
+    "G11",
+    "G12"
+  ]
+}

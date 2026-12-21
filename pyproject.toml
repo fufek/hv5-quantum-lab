@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hv5-quantum-lab"
+version = "10.1.0"
+description = "HV5 Graph & Quantum Control Portal — O(1) Metaheuristics, Ising/QUBO Simulation & CERN-Style Web Studio"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "HV5 Research Lab"}]
+keywords = ["quantum-annealing", "ising-model", "qubo", "metaheuristics", "graph-optimization", "parallel-tempering"]
+
+[project.scripts]
+hv5 = "hv5.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hv5*"]

@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "source_file": "data/myciel3.col",
+  "vertices": 11,
+  "edges": 20,
+  "density": 0.3636,
+  "problem": "coloring",
+  "best_algorithm": {
+    "algorithm": "greedy",
+    "params": {}
+  },
+  "best_score": 8,
+  "exact_optimum": 8,
+  "approximation_ratio": 1.0,
+  "domain_summary": {
+    "colors_used": 4
+  },
+  "all_candidates_ranking": [
+    {
+      "algorithm": "greedy",
+      "params": {},
+      "score": 8
+    },
+    {
+      "algorithm": "local_search",
+      "params": {
+        "restarts": 4
+      },
+      "score": 8
+    },
+    {
+      "algorithm": "tabu_search",
+      "params": {
+        "steps": 120,
+        "tenure": 5
+      },
+      "score": 8
+    },
+    {
+      "algorithm": "ant_colony_optimization",
+      "params": {
+        "ants": 10,
+        "iterations": 10
+      },
+      "score": 8
+    }
+  ],
+  "assignment": [
+    0,
+    1,
+    0,
+    1,
+    2,
+    2,
+    1,
+    3,
+    1,
+    2,
+    0
+  ]
+}

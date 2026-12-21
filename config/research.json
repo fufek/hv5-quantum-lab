@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "vertices": 14,
+  "edge_probability": 0.45,
+  "weight_min": 1,
+  "weight_max": 10,
+  "train_graphs": 20,
+  "test_graphs": 20,
+  "challenge_graphs": 50,
+  "exact_max_vertices": 16,
+  "adaptive_rounds": 4,
+  "workers": 2,
+  "mutation_values": [1, 2, 4, 8, 16],
+  "memory_file": "memory_archive.jsonl",
+  "initial_candidates": [
+    {"algorithm": "greedy", "params": {"randomized": false}},
+    {"algorithm": "local_search", "params": {"restarts": 4, "strategy": "first"}},
+    {"algorithm": "simulated_annealing", "params": {"steps": 300}},
+    {"algorithm": "tabu_search", "params": {"steps": 200, "tenure": 5}},
+    {"algorithm": "genetic_algorithm", "params": {"pop_size": 24, "generations": 40}}
+  ]
+}

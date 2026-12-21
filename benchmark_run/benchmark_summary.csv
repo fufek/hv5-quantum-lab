@@ -1,0 +1,10 @@
+scenario,vertices,edge_probability,winner_algorithm,winner_params,train_mean_score,test_mean_score,test_mean_ratio,worst_challenge_ratio,candidates_evaluated,elapsed_sec
+n14_sparse_p02,14,0.2,tabu_search,"{""steps"": 200, ""tenure"": 5}",97.917,78.333,0.9976,0.9359,11,1.784
+n14_med_p05,14,0.5,tabu_search,"{""steps"": 200, ""tenure"": 5}",189.917,192.583,1.0,1.0,11,2.516
+n14_dense_p08,14,0.8,tabu_search,"{""steps"": 200, ""tenure"": 5}",266.5,268.333,1.0,1.0,11,3.195
+n30_sparse_p02,30,0.2,tabu_search,"{""steps"": 200, ""tenure"": 5}",366.75,372.667,,,11,0.59
+n30_med_p05,30,0.5,tabu_search,"{""steps"": 200, ""tenure"": 5}",781.333,805.667,,,11,0.831
+n30_dense_p08,30,0.8,tabu_search,"{""steps"": 200, ""tenure"": 5}",1188.5,1173.0,,,11,0.988
+n50_sparse_p02,50,0.2,tabu_search,"{""steps"": 320, ""tenure"": 5}",1001.25,980.167,,,11,1.169
+n50_med_p05,50,0.5,tabu_search,"{""steps"": 400, ""tenure"": 5}",2120.667,2123.5,,,11,1.933
+n50_dense_p08,50,0.8,tabu_search,"{""steps"": 400, ""tenure"": 5}",3186.917,3146.417,,,11,2.578
