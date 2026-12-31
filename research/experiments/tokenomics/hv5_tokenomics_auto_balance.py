@@ -33,8 +33,8 @@ def choose_rates(path, employees, community, community_weight, cash_buffer_month
     starting_cash = cash_buffer_months * series[0][1]
     stress = min(1.0, peak_drawdown / max(starting_cash, 1.0))
     reserve = round(min(30.0, 12.0 + 18.0 * stress), 6)
-    shareholder = 15.0
-    executive = 5.0
+    shareholder = 3.0
+    executive = 7.0
     # Profit share is only enabled when the modeled path ends cash-positive and
     # cumulative operating profit is positive; it is capped at 5% of supply.
     creator = 0.0 if cash <= 0 or total_profit <= 0 or stress >= 0.5 else (
@@ -89,7 +89,7 @@ def write_outputs(rows, out):
       f"- Scenarios: {len(rows)} (4 economic paths × 3 employee counts × 3 community counts × 3 contribution weights × 2 cash buffers).",
       "- Each scenario derives all six allocation rates automatically; every rate set sums to 100%.",
       "- Employee/community split equalizes per-person tokens per assumed contribution point.",
-      "- Shareholder pool is held at 15%, executive at 5% as explicit test assumptions.",
+      "- Shareholder pool is held at 3%, executive at 7% as explicit test assumptions.",
       "- Cash-stress reserve adjusts from 12% to 30%; creator pool is 0%, 2.5% or 5% under modeled eligibility rules.","",
       "## How the automatic adjustment works","",
       "1. Estimate the maximum cumulative operating cash drawdown on the selected 60-month path.",
@@ -98,7 +98,7 @@ def write_outputs(rows, out):
       "4. Split the remaining participant pool between employees and community in proportion to headcount × assumed contribution weight, equalizing per-person tokens per contribution point.",
       "5. Assign the remaining bounded pools to shareholders and executives, then normalize rounding so the total is exactly 100%.","",
       "## Limitations","",
-      "- The 15% shareholder and 5% executive rates, reserve range, stress thresholds and contribution weights are experiment parameters, not approved rates.",
+      "- The 3% shareholder and 7% executive rates, reserve range, stress thresholds and contribution weights are experiment parameters, not approved rates.",
       "- Equal contribution-point rewards are a mathematical rule, not proof of fairness; real roles, work, eligibility and governance data are required.",
       "- Token reserve is not operating cash. The optimizer uses cash-path stress only as a signal to adjust the separate token reserve percentage.",
       "- No market price, liquidity, legal/tax model, equity, dividend, voting right, minting, wallet or real payout is modeled.",
