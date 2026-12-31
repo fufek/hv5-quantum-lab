@@ -1,0 +1,40 @@
+name: Tokenomics Simulator v0.1
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Simulation scenario
+        required: true
+        default: base
+        type: choice
+        options: [low, base, high]
+      months:
+        description: Months to simulate
+        required: true
+        default: "60"
+        type: string
+  push:
+    branches: [experiment/tokenomics-simulator-v01]
+    paths:
+      - research/experiments/tokenomics/**
+      - .github/workflows/tokenomics-simulator-v01.yml
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python -m unittest discover -s research/experiments/tokenomics -p 'test_*.py'
+      - name: Run low, base, and high simulations
+        run: |
+          for scenario in low base high; do
+            python research/experiments/tokenomics/hv5_tokenomics_simulator.py --scenario "$scenario" --months "${{ inputs.months || '60' }}" --out-dir "tokenomics-v01-results/$scenario"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tokenomics-simulator-v01-results
+          path: tokenomics-v01-results/
+          retention-days: 30
