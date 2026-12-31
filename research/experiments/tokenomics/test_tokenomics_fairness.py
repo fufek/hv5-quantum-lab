@@ -35,5 +35,11 @@ class FairnessResilienceTests(unittest.TestCase):
         r=simulate("steady_growth","balanced","base",25,500,0.5,3,0,None,0.01,"before_reserve")
         self.assertEqual(r["creator_profit_share_paid"],0)
 
+    def test_accrued_and_paid_creator_share_are_separate(self):
+        r=simulate("downturn_recovery","balanced","base",25,500,0.5,3,5,5000,0.01,"before_reserve")
+        self.assertGreaterEqual(r["creator_profit_share_accrued"],r["creator_profit_share_paid"])
+        self.assertAlmostEqual(r["creator_profit_share_unpaid"],
+                               r["creator_profit_share_accrued"]-r["creator_profit_share_paid"])
+
 
 if __name__=="__main__": unittest.main()
