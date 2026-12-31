@@ -116,7 +116,7 @@ def write_outputs(result: dict, out_dir: Path) -> None:
         "|---|---:|---:|---:|",
     ]
     for role, pct in result["allocation_percent"].items():
-        lines.append(f"| {role} | {pct:.2f}% | {result['vesting_months'][role']} months | {result['released_by_role'][role]:,.2f} |")
+        lines.append(f"| {role} | {pct:.2f}% | {result['vesting_months'][role]} months | {result['released_by_role'][role]:,.2f} |")
     lines += ["", "## Limitations", ""] + [f"- {x}" for x in result["caveats"]]
     (out_dir / "tokenomics_simulation.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
