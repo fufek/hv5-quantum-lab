@@ -107,7 +107,9 @@ def simulate(
             row[role] = amount
 
         issued = sum(float(row[role]) for role in pools)
-        cumulative += issued
+        # Floating-point summation can overshoot the hard cap by a few ulps.
+        issued = min(issued, max(0.0, max_supply - cumulative))
+        cumulative = min(max_supply, cumulative + issued)
         net_profit = max(0.0, monthly_revenue - monthly_operating_costs)
         profit_share = net_profit * creator_profit_share_percent / 100.0
         if creator_profit_share_cap is not None:
