@@ -99,11 +99,10 @@ def simulate(
     for month in range(1, months + 1):
         row: dict[str, float | int] = {"month": month}
         for role, pool in pools.items():
-            scheduled = pool / vesting[role]
-            if role == "community":
-                scheduled *= factor
-            amount = min(scheduled, max(0.0, pool - released[role]))
-            released[role] += amount
+            multiplier = factor if role == "community" else 1.0
+            target_released = pool * min(1.0, month * multiplier / vesting[role])
+            amount = max(0.0, target_released - released[role])
+            released[role] = target_released
             row[role] = amount
 
         issued = sum(float(row[role]) for role in pools)
@@ -144,9 +143,9 @@ def simulate(
         "months_simulated": months,
         "allocation_percent": allocation,
         "vesting_months": vesting,
-        "released_by_role": released,
-        "issued_total": cumulative,
-        "remaining_unissued": max(0.0, max_supply - cumulative),
+        "released_by_role": {role: round(value, 6) for role, value in released.items()},
+        "issued_total": round(cumulative, 6),
+        "remaining_unissued": round(max(0.0, max_supply - cumulative), 6),
         "creator_token_allocation_percent": allocation["creator"],
         "creator_tokens_accrued": released["creator"],
         "modeled_monthly_revenue": monthly_revenue,
