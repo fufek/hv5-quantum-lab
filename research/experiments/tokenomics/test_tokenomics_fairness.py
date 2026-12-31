@@ -4,7 +4,7 @@ from hv5_tokenomics_fairness import matrix, simulate
 
 class FairnessResilienceTests(unittest.TestCase):
     def test_matrix_case_count(self):
-        self.assertEqual(len(matrix()), 3888)
+        self.assertEqual(len(matrix()), 11664)
 
     def test_cash_and_token_reserves_are_distinct(self):
         r=simulate("downturn_recovery","reserve_protect","base",25,500,0.5,3,5,2500,0.01,"after_reserve_floor")
