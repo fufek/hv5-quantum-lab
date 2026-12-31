@@ -10,21 +10,22 @@ on:
       monthly_revenue:
         description: Abstract monthly revenue units (not real currency)
         required: true
-        default: "0"
+        default: "10000"
         type: string
       monthly_operating_costs:
         description: Abstract monthly operating cost units
         required: true
-        default: "0"
+        default: "8000"
         type: string
       creator_profit_share_percent:
         description: Hypothetical creator share of positive net profit (0-100)
         required: true
-        default: "0"
+        default: "5"
         type: string
       creator_profit_share_cap:
         description: Optional cumulative cap in abstract units; leave empty for no cap
         required: false
+        default: "5000"
         type: string
   push:
     branches: [experiment/tokenomics-simulator-v01]
