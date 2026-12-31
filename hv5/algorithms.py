@@ -1,6 +1,24 @@
 from __future__ import annotations
 import math
 import random
+import time
+from collections.abc import Callable, Sequence
+
+
+def _validated_max_cut_start(graph, assignment):
+    if assignment is None:
+        return None
+    cur = list(assignment)
+    if len(cur) != graph.n:
+        raise ValueError("Initial assignment length must equal vertex count")
+    if any(type(x) is not int or x not in (0, 1) for x in cur):
+        raise ValueError("Max-Cut initial assignment must contain only integer 0/1 values")
+    return cur
+
+
+def _notify_progress(callback, started_at, step, best_val):
+    if callback is not None:
+        callback({"step": step, "elapsed_ms": (time.perf_counter() - started_at) * 1000.0, "best_score": best_val})
 
 def _max_colors(graph) -> int:
     if graph.n <= 1:
@@ -197,12 +215,14 @@ def simulated_annealing(graph, steps: int = 500, t_start: float = 10.0, t_end: f
         temp *= decay
     return best
 
-def _fast_tabu_max_cut(graph, steps: int, tenure: int, rng: random.Random) -> list[int]:
+def _fast_tabu_max_cut(graph, steps: int, tenure: int, rng: random.Random, initial_assignment=None, progress_callback=None, started_at=None) -> list[int]:
     adj = graph.adjacency
     n = graph.n
-    cur = [rng.randrange(2) for _ in range(n)]
+    cur = initial_assignment.copy() if initial_assignment is not None else [rng.randrange(2) for _ in range(n)]
     val = graph.cut_value(cur)
     best, best_val = cur.copy(), val
+    if started_at is not None:
+        _notify_progress(progress_callback, started_at, 0, best_val)
     deltas = [sum(w if cur[u] == cur[v] else -w for u, w in adj[v]) for v in range(n)]
     tabu_until = {}
     for step in range(1, steps + 1):
@@ -224,12 +244,20 @@ def _fast_tabu_max_cut(graph, steps: int, tenure: int, rng: random.Random) -> li
             deltas[u] += (2 * w if cur[u] == cur[best_v] else -2 * w)
         if val > best_val:
             best_val, best = val, cur.copy()
+            if started_at is not None:
+                _notify_progress(progress_callback, started_at, step, best_val)
+    if started_at is not None:
+        _notify_progress(progress_callback, started_at, steps, best_val)
     return best
 
-def tabu_search(graph, steps: int = 200, tenure: int = 7, problem: str = "max_cut", seed: int = 0) -> list[int]:
+def tabu_search(graph, steps: int = 200, tenure: int = 7, problem: str = "max_cut", seed: int = 0, initial_assignment: Sequence[int] | None = None, progress_callback: Callable[[dict], None] | None = None) -> list[int]:
+    started_at = time.perf_counter() if progress_callback is not None else None
+    initial = _validated_max_cut_start(graph, initial_assignment) if problem == "max_cut" else None
+    if initial_assignment is not None and problem != "max_cut":
+        raise ValueError("initial_assignment is currently supported only for max_cut")
     rng = random.Random(seed)
     if problem == "max_cut":
-        return _fast_tabu_max_cut(graph, steps, tenure, rng)
+        return _fast_tabu_max_cut(graph, steps, tenure, rng, initial, progress_callback, started_at)
 
     k_max = _max_colors(graph)
     if problem == "mis":
@@ -408,16 +436,22 @@ def exact_optimum(graph, problem: str = "max_cut") -> tuple[int, list[int]]:
 def exact_max_cut(graph) -> tuple[int, list[int]]:
     return exact_optimum(graph, problem="max_cut")
 
-def variable_neighborhood_search(graph, iterations: int = 30, k_max_neighbors: int = 4, problem: str = "max_cut", seed: int = 0) -> list[int]:
-    """Variable Neighborhood Search (VNS) ze zmienna wielkoscia sasiedztwa k=1..k_max i akceleracja O(1)."""
+def variable_neighborhood_search(graph, iterations: int = 30, k_max_neighbors: int = 4, problem: str = "max_cut", seed: int = 0, initial_assignment: Sequence[int] | None = None, progress_callback: Callable[[dict], None] | None = None) -> list[int]:
+    """Variable Neighborhood Search; optional initial Max-Cut assignment and progress observer."""
+    started_at = time.perf_counter() if progress_callback is not None else None
+    initial = _validated_max_cut_start(graph, initial_assignment) if problem == "max_cut" else None
+    if initial_assignment is not None and problem != "max_cut":
+        raise ValueError("initial_assignment is currently supported only for max_cut")
     rng = random.Random(seed)
     k_colors = _max_colors(graph)
     n = graph.n
-    cur = local_search(graph, restarts=1, strategy="first", problem=problem, seed=seed)
+    cur = initial.copy() if initial is not None else local_search(graph, restarts=1, strategy="first", problem=problem, seed=seed)
     cur_val = graph.evaluate_objective(cur, problem)
     best, best_val = cur.copy(), cur_val
+    if started_at is not None:
+        _notify_progress(progress_callback, started_at, 0, best_val)
 
-    for _ in range(iterations):
+    for iteration in range(1, iterations + 1):
         k = 1
         while k <= k_max_neighbors:
             # Shaking w k-tym sasiedztwie (odwrocenie dokladnie k losowych wierzcholkow)
@@ -441,9 +475,13 @@ def variable_neighborhood_search(graph, iterations: int = 30, k_max_neighbors: i
                 cur, cur_val = cand, cand_val
                 if cand_val > best_val:
                     best, best_val = cand.copy(), cand_val
+                    if started_at is not None:
+                        _notify_progress(progress_callback, started_at, iteration, best_val)
                 k = 1  # Powrot do najmniejszego sasiedztwa po sukcesie
             else:
                 k += 1
+    if started_at is not None:
+        _notify_progress(progress_callback, started_at, iterations, best_val)
     return best
 
 def grasp(graph, iterations: int = 20, alpha: float = 0.25, problem: str = "max_cut", seed: int = 0) -> list[int]:
