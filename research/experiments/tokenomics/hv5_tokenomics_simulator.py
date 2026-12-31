@@ -110,6 +110,11 @@ def simulate(
         # Floating-point summation can overshoot the hard cap by a few ulps.
         issued = min(issued, max(0.0, max_supply - cumulative))
         cumulative = min(max_supply, cumulative + issued)
+        # Snap negligible floating-point residue to the exact hard cap.
+        residue = max(0.0, max_supply - cumulative)
+        if residue <= max_supply * 1e-12:
+            issued += residue
+            cumulative = max_supply
         net_profit = max(0.0, monthly_revenue - monthly_operating_costs)
         profit_share = net_profit * creator_profit_share_percent / 100.0
         if creator_profit_share_cap is not None:
