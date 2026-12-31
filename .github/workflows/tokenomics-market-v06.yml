@@ -1,0 +1,34 @@
+name: Tokenomics market simulation v0.6
+
+on:
+  push:
+    branches: [experiment/tokenomics-market-v06]
+    paths:
+      - "research/experiments/tokenomics/**"
+      - ".github/workflows/tokenomics-market-v06.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  market-simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate valuation, vesting and liquidity matrix
+        working-directory: research/experiments/tokenomics
+        run: python hv5_tokenomics_market.py --out-dir tokenomics-v06-results
+      - name: Run market model tests
+        working-directory: research/experiments/tokenomics
+        run: python -m unittest -v test_tokenomics_market.py
+      - name: Upload research results
+        uses: actions/upload-artifact@v4
+        with:
+          name: tokenomics-market-v06
+          path: research/experiments/tokenomics/tokenomics-v06-results/
+          retention-days: 30
