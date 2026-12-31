@@ -29,7 +29,9 @@ def run(args):
                     t0=time.perf_counter()
                     with torch.no_grad(): logits=model(A,X).tolist()
                     inference=time.perf_counter()-t0
+                    tflip=time.perf_counter()
                     gnn_start=improve_one_flip(g,balanced_partition(logits))
+                    one_flip_seconds=time.perf_counter()-tflip
                     greedy_candidates=[]
                     candidate_times=[]
                     for restart in range(args.portfolio_size):
@@ -54,11 +56,7 @@ def run(args):
                             else sum(candidate_times) if strategy=="randomized_greedy_portfolio"
                             else sum(candidate_times[:-1])+inference)
                         if strategy=="hybrid_portfolio":
-                            tflip=time.perf_counter()
-                            # one-flip time is measured independently (candidate already computed).
-                            _=g.cut_value(gnn_start)
-                            flip_measure=time.perf_counter()-tflip
-                            preprocessing_seconds += flip_measure
+                            preprocessing_seconds += one_flip_seconds
                         for alg_name in ("production_vns","production_tabu"):
                             events=[]; t0=time.perf_counter()
                             if alg_name=="production_vns":
