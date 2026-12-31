@@ -40,7 +40,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run unit tests
-        run: python -m unittest discover -s research/experiments/tokenomics -p 'test_*.py'
+        run: |
+          set -o pipefail
+          python -m unittest discover -s research/experiments/tokenomics -p 'test_*.py' -v 2>&1 | tee tokenomics-test.log
       - name: Run low, base, and high simulations
         env:
           MONTHS: ${{ inputs.months || '60' }}
@@ -62,7 +64,11 @@ jobs:
             python research/experiments/tokenomics/hv5_tokenomics_simulator.py "${args[@]}"
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: tokenomics-simulator-v02-results
-          path: tokenomics-v02-results/
+          name: tokenomics-simulator-v02-diagnostics
+          path: |
+            tokenomics-test.log
+            tokenomics-v02-results/
+          if-no-files-found: warn
           retention-days: 30
