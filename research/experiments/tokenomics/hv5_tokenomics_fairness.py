@@ -37,6 +37,7 @@ def simulate(path, profile, activity, employees, community, community_weight,
     cash = initial_cash_months * series[0][1]
     initial_cash = cash
     creator_cash = 0.0
+    creator_accrued = 0.0
     creator_monthly = []
     reserve_shortfall_months = 0
     insolvent_months = 0
@@ -50,12 +51,15 @@ def simulate(path, profile, activity, employees, community, community_weight,
         cash_before_share = cash + net
         proposed = max(0.0, net) * creator_rate / 100
         if creator_cap is not None:
-            proposed = min(proposed, max(0.0, creator_cap - creator_cash))
+            proposed = min(proposed, max(0.0, creator_cap - creator_accrued))
+        creator_accrued += proposed
         if payout_policy == "after_reserve_floor":
             target = RESERVE_TARGET_MONTHS * costs
             paid = min(proposed, max(0.0, cash_before_share - target))
         else:
-            paid = proposed
+            # Do not model a cash payment larger than available cash. Any unpaid
+            # earned amount remains an accrued liability, not a cash outflow.
+            paid = min(proposed, max(0.0, cash_before_share))
         creator_cash += paid
         cash = cash_before_share - paid
         target = RESERVE_TARGET_MONTHS * costs
@@ -92,13 +96,16 @@ def simulate(path, profile, activity, employees, community, community_weight,
         "creator_payout_policy": payout_policy,
         "creator_profit_share_percent": creator_rate,
         "creator_profit_share_cap": creator_cap,
+        "creator_profit_share_accrued": round(creator_accrued, 6),
         "creator_profit_share_paid": round(creator_cash, 6),
+        "creator_profit_share_unpaid": round(max(0.0, creator_accrued - creator_cash), 6),
         "creator_token_allocation": round(creator_tokens, 6),
         "assumed_token_value": token_value,
         "creator_token_notional_value": round(creator_token_notional, 6),
-        "creator_combined_notional_value": round(creator_total_notional, 6),
-        "creator_to_employee_per_person_value_ratio": round(creator_total_notional / employee_notional, 6) if employee_notional else None,
-        "creator_to_community_per_person_value_ratio": round(creator_total_notional / community_notional, 6) if community_notional else None,
+        "creator_combined_notional_value_accrued": round(creator_token_notional + creator_accrued, 6),
+        "creator_combined_notional_value_paid": round(creator_token_notional + creator_cash, 6),
+        "creator_to_employee_per_person_value_ratio_accrued": round((creator_token_notional + creator_accrued) / employee_notional, 6) if employee_notional else None,
+        "creator_to_community_per_person_value_ratio_accrued": round((creator_token_notional + creator_accrued) / community_notional, 6) if community_notional else None,
     }
 
 
