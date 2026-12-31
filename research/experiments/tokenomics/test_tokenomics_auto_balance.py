@@ -2,6 +2,12 @@ import unittest
 from hv5_tokenomics_auto_balance import matrix, optimize_case, choose_rates
 
 class AutoBalanceTests(unittest.TestCase):
+    def test_shareholder_and_executive_fixed_rates(self):
+        for path in ("steady_growth", "downturn_recovery", "loss_then_recovery", "volatile"):
+            rates, _ = choose_rates(path, 25, 500, 0.5, 3)
+            self.assertEqual(rates["shareholders"], 3.0)
+            self.assertEqual(rates["executive"], 7.0)
+
     def test_matrix_size(self):
         self.assertEqual(len(matrix()), 216)
 
