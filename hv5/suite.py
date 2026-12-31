@@ -95,7 +95,7 @@ def _write_master_single_html(out: Path, state: dict) -> None:
     h2h_trs = "".join(
         f"<tr><td><b>#{r['rank']}</b></td><td><code>{html.escape(r['algorithm'])}</code></td>"
         f"<td><b>{r['mean_score']:.3f}</b> (±{r['std_score']:.2f})</td><td>{r['wins']}/{r['total_graphs']}</td>"
-        f"<td>{'LEADER' if r['rank']==1 else f'p={r["p_vs_leader"]:.4f}'}</td><td>{r['time_ms']:.1f} ms</td></tr>"
+        f"<td>{'LEADER' if r['rank']==1 else 'p=' + format(r['p_vs_leader'], '.4f')}</td><td>{r['time_ms']:.1f} ms</td></tr>"
         for r in h2h_rows
     )
 
