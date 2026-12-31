@@ -1,0 +1,34 @@
+name: Tokenomics fairness and resilience v0.4
+
+on:
+  push:
+    branches: [experiment/tokenomics-fairness-v04]
+    paths:
+      - "research/experiments/tokenomics/**"
+      - ".github/workflows/tokenomics-fairness-v04.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fairness-resilience:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate fairness and resilience matrix
+        working-directory: research/experiments/tokenomics
+        run: python hv5_tokenomics_fairness.py --out-dir tokenomics-v04-results
+      - name: Run unit tests
+        working-directory: research/experiments/tokenomics
+        run: python -m unittest -v test_tokenomics_fairness.py
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: tokenomics-fairness-resilience-v04
+          path: research/experiments/tokenomics/tokenomics-v04-results/
+          retention-days: 30
