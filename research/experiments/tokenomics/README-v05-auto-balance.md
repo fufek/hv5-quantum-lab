@@ -9,7 +9,7 @@ Instead of manually selecting allocation percentages, this experiment derives ra
 - The 60-month operating path estimates peak cumulative cash drawdown relative to the initial cash buffer.
 - The resulting stress index adjusts the token reserve pool from 12% to 30%.
 - Creator allocation is 0%, 2.5% or 5%; it is disabled when ending cash or cumulative operating profit is non-positive, or when stress is at least 0.5.
-- Shareholder and executive pools are fixed at 15% and 5% solely as bounded comparison assumptions.
+- Shareholder and executive pools are fixed at 3% and 7% solely as bounded comparison assumptions.
 - The remaining pool is split between employees and community proportional to headcount multiplied by assumed contribution weight. This equalizes per-person token units per contribution point by construction.
 
 ## Scenario matrix
