@@ -1,0 +1,63 @@
+name: GNN Budget Portfolio v0.4 Smoke Test
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "research/experiments/graph_neural_maxcut/run_portfolio_v04.py"
+      - "research/experiments/graph_neural_maxcut/run_transfer_v03.py"
+      - ".github/workflows/portfolio-v04-smoke.yml"
+      - "hv5/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install HV5 and CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-deps -e .
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Run small end-to-end portfolio experiment
+        run: |
+          python -m research.experiments.graph_neural_maxcut.run_portfolio_v04 \
+            --train-sizes 12 --train-graphs 1 --teacher-restarts 1 \
+            --test-sizes 50 --model-seeds 7 --graph-seeds 0 --epochs 1 \
+            --portfolio-size 3 --vns-iterations 2 --vns-k-max 2 \
+            --tabu-steps 10 --tabu-tenure 3 --output smoke_v04.json
+      - name: Validate raw output schema and budget arms
+        run: |
+          python - <<'PY'
+          import json, math
+          d=json.load(open("smoke_v04.json", encoding="utf-8"))
+          assert d["schema"] == "hv5.gnn_budget_portfolio.v04"
+          assert len(d["rows"]) == 18, len(d["rows"])
+          assert len(d["summary"]) == 18, len(d["summary"])
+          strategies={"greedy_single","randomized_greedy_portfolio","hybrid_portfolio"}
+          assert {r["strategy"] for r in d["rows"]} == strategies
+          for r in d["rows"]:
+              assert r["portfolio_size"] == (1 if r["strategy"]=="greedy_single" else 3)
+              assert r["final_score"] >= r["initial_score"]
+              for k in ("candidate_generation_seconds","selection_seconds","search_seconds","total_seconds"):
+                  assert math.isfinite(r[k]) and r[k] >= 0, (k,r[k])
+              assert len(r["candidate_scores"]) == r["portfolio_size"]
+          print("PASS: 18 end-to-end runs, 3 strategies, 2 production algorithms, 3 graph families.")
+          PY
+      - name: Upload smoke results
+        uses: actions/upload-artifact@v4
+        with:
+          name: gnn-budget-portfolio-v04-smoke
+          path: |
+            smoke_v04.json
+            smoke_v04.md
+          if-no-files-found: error
+          retention-days: 30

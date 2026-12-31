@@ -87,7 +87,7 @@ def _write_master_single_html(out: Path, state: dict) -> None:
         bars.append(f"<text x='{pl + bw + 6:.1f}' y='{by + bh*0.72:.1f}' font-size='11' fill='#0f172a'>{r['mean_score']:.2f} ({r['time_ms']:.0f}ms)</text>")
 
     h2h_svg = (
-        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' width='100%' style='max-width:{w}px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(56,189,248,0.28);border:1px solid #e2e8f0;border-radius:8px;font-family:sans-serif'>"
+        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' width='100%' style='max-width:{w}px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(56,189,248,0.28);border:1px solid #e2e8f2;border-radius:8px;font-family:sans-serif'>"
         f"<text x='{pl}' y='22' font-size='13.5' font-weight='700' fill='#0f172a'>Ranking Head-to-Head wszystkich 10 algorytmow (Mean Score + Czas)</text>"
         f"{''.join(bars)}</svg>"
     )
@@ -95,7 +95,7 @@ def _write_master_single_html(out: Path, state: dict) -> None:
     h2h_trs = "".join(
         f"<tr><td><b>#{r['rank']}</b></td><td><code>{html.escape(r['algorithm'])}</code></td>"
         f"<td><b>{r['mean_score']:.3f}</b> (±{r['std_score']:.2f})</td><td>{r['wins']}/{r['total_graphs']}</td>"
-        f"<td>{'LEADER' if r['rank']==1 else f'p={r["p_vs_leader"]:.4f}'}</td><td>{r['time_ms']:.1f} ms</td></tr>"
+        f"<td>{'LEADER' if r['rank'] == 1 else 'p=' + format(r['p_vs_leader'], '.4f')}</td><td>{r['time_ms']:.1f} ms</td></tr>"
         for r in h2h_rows
     )
 
@@ -109,10 +109,10 @@ def _write_master_single_html(out: Path, state: dict) -> None:
     doc = (
         "<!DOCTYPE html><html lang='pl'><head><meta charset='utf-8'><title>HV5 Master Research Report v1.4.0</title>"
         "<style>body{font-family:sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;background:#050811;color:#e2e8f0;color:#1e293b}"
-        ".card{background:#0f172a;color:#e2e8f0;border:1px solid rgba(56,189,248,0.28);border:1px solid #e2e8f0;border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1.5rem}"
+        ".card{background:#0f172a;color:#e2e8f0;border:1px solid rgba(56,189,248,0.28);border:1px solid #e2e8f2;border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1.5rem}"
         ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}"
         ".m{background:#f1f5f9;padding:.85rem;border-radius:8px}.m span{display:block;font-size:.8rem;color:#64748b}.m strong{font-size:1.2rem}"
-        "table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.75rem}th,td{text-align:left;padding:.55rem;border-bottom:1px solid #e2e8f0}th{background:#f1f5f9}"
+        "table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.75rem}th,td{text-align:left;padding:.55rem;border-bottom:1px solid #e2e8f2}th{background:#f1f5f9}"
         "code{background:#f1f5f9;padding:.15rem .4rem;border-radius:4px}</style></head><body>"
         f"<div class='card'><h1>HV5 Research Engine — Zbiorczy Raport Badawczy (v{state['version']})</h1>"
         "<p>Autonomiczny raport pojedynczego pliku laczacy strojenie adaptacyjne, pojedynek 10 metaheurystyk oraz benchmark Stanford Gset (z zapisem checkpointow).</p>"
