@@ -59,6 +59,12 @@ class TokenomicsSimulatorTests(unittest.TestCase):
         self.assertAlmostEqual(result["released_by_role"]["community"], 400_000)
         self.assertLessEqual(result["issued_total"], result["max_supply"])
 
+    def test_low_activity_leaves_exact_unissued_community_balance(self):
+        result = simulate(max_supply=1_000_000, months=60, scenario="low")
+        self.assertEqual(result["issued_total"], 800_000)
+        self.assertEqual(result["remaining_unissued"], 200_000)
+        self.assertEqual(result["released_by_role"]["community"], 200_000)
+
     def test_invalid_allocation_rejected(self):
         with self.assertRaises(ValueError):
             simulate(allocations={"employees": 100})
