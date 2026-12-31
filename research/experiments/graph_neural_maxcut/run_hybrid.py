@@ -35,7 +35,7 @@ def experiment(model_seed, epochs):
             for init, start in starts.items():
                 for name, fn in (("vns", vns), ("tabu", tabu)):
                     t = time.perf_counter()
-                    result = fn(g, start, seed=model_seed)
+                    result = vns(g, start, seed=model_seed) if name == "vns" else tabu(g, start)
                     search = time.perf_counter() - t
                     score = g.cut_value(result)
                     rows.append(dict(graph=kind, graph_seed=seed, model_seed=model_seed,
