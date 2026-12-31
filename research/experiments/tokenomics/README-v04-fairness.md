@@ -10,7 +10,8 @@ Research-only extension of v0.3. No token, payment, compensation or financial ri
 
 - Employee and community awards per person, and an assumption-driven contribution-normalized comparison.
 - Operating cash reserve runway and insolvency risk, separately from the token reserve allocation.
-- Creator token allocation plus profit-share, with separate values and a combined notional comparison under explicit assumed token values.
+- Creator token allocation plus profit-share, separating accrued profit-share from cash actually payable; combined notional comparisons use explicit assumed token values.
+- The un-gated payout policy cannot pay more cash than is available; any unpaid earned share is reported as an accrued liability. The reserve-gated policy pays only cash above the six-month target.
 - Profit-share paid before reserve restoration versus only from cash above a six-month operating reserve target.
 
 ## Critical distinction
