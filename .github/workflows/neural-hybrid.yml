@@ -1,6 +1,8 @@
 name: Neural hybrid pilot
 on:
   workflow_dispatch:
+  push:
+    branches: [experiment/gnn-vns-tabu]
 permissions:
   contents: read
 jobs:
