@@ -26,37 +26,28 @@ def run(args):
                     seed=graph_seed + 10000*fi + 100000*(n//50)
                     g=generate_graph_instance(config(family,n),seed)
                     A,X=graph_tensors(g)
-                    t0=time.perf_counter()
-                    with torch.no_grad(): logits=model(A,X).tolist()
-                    inference=time.perf_counter()-t0
-                    tflip=time.perf_counter()
-                    gnn_start=improve_one_flip(g,balanced_partition(logits))
-                    one_flip_seconds=time.perf_counter()-tflip
-                    greedy_candidates=[]
-                    candidate_times=[]
-                    for restart in range(args.portfolio_size):
-                        t=time.perf_counter()
-                        candidate=greedy(g,seed=seed+restart*7919+model_seed*104729)
-                        candidate_times.append(time.perf_counter()-t)
-                        greedy_candidates.append(candidate)
-                    # Equal candidate count: the hybrid portfolio replaces one randomized-greedy
-                    # candidate with the GNN-balanced+one-flip candidate.
-                    pools={
-                        "greedy_single":[greedy_candidates[0]],
-                        "randomized_greedy_portfolio":greedy_candidates,
-                        "hybrid_portfolio":greedy_candidates[:-1]+[gnn_start],
-                    }
                     total_weight=sum(w for _,_,w in g.edges)
-                    for strategy,pool in pools.items():
+                    for strategy in ("greedy_single","randomized_greedy_portfolio","hybrid_portfolio"):
+                        candidate_count=1 if strategy=="greedy_single" else args.portfolio_size
+                        greedy_count=candidate_count if strategy!="hybrid_portfolio" else candidate_count-1
+                        pool=[]; preprocessing_seconds=0.0
+                        for restart in range(greedy_count):
+                            t=time.perf_counter()
+                            candidate=greedy(g,seed=seed+restart*7919+model_seed*104729)
+                            preprocessing_seconds += time.perf_counter()-t
+                            pool.append(candidate)
+                        if strategy=="hybrid_portfolio":
+                            t=time.perf_counter()
+                            with torch.no_grad(): logits=model(A,X).tolist()
+                            inference_seconds=time.perf_counter()-t
+                            t=time.perf_counter()
+                            gnn_start=improve_one_flip(g,balanced_partition(logits))
+                            preprocessing_seconds += inference_seconds + time.perf_counter()-t
+                            pool.append(gnn_start)
                         t0=time.perf_counter()
                         scored=[(g.cut_value(a),idx,a) for idx,a in enumerate(pool)]
                         best_score,best_idx,best_start=max(scored,key=lambda x:(x[0],-x[1]))
                         selection_seconds=time.perf_counter()-t0
-                        preprocessing_seconds=(sum(candidate_times[:1]) if strategy=="greedy_single"
-                            else sum(candidate_times) if strategy=="randomized_greedy_portfolio"
-                            else sum(candidate_times[:-1])+inference)
-                        if strategy=="hybrid_portfolio":
-                            preprocessing_seconds += one_flip_seconds
                         for alg_name in ("production_vns","production_tabu"):
                             events=[]; t0=time.perf_counter()
                             if alg_name=="production_vns":
@@ -82,7 +73,7 @@ def run(args):
                                 "selection_seconds":selection_seconds,
                                 "search_seconds":search_seconds,
                                 "total_seconds":preprocessing_seconds+selection_seconds+search_seconds,
-                                "gnn_inference_seconds":inference if strategy=="hybrid_portfolio" else 0,
+                                "gnn_inference_seconds":inference_seconds if strategy=="hybrid_portfolio" else 0,
                                 "progress":events,"initial_assignment":best_start,
                                 "final_assignment":result,"training_samples":train_count,
                             })
