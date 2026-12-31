@@ -1,0 +1,34 @@
+name: Tokenomics stress matrix v0.3
+
+on:
+  push:
+    branches: [experiment/tokenomics-stress-v03]
+    paths:
+      - "research/experiments/tokenomics/**"
+      - ".github/workflows/tokenomics-stress-v03.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stress-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run stress matrix
+        working-directory: research/experiments/tokenomics
+        run: python hv5_tokenomics_stress.py --out-dir tokenomics-v03-results
+      - name: Run stress tests
+        working-directory: research/experiments/tokenomics
+        run: python -m unittest -v test_tokenomics_stress.py
+      - name: Upload stress results
+        uses: actions/upload-artifact@v4
+        with:
+          name: tokenomics-stress-matrix-v03
+          path: research/experiments/tokenomics/tokenomics-v03-results/
+          retention-days: 30
