@@ -1,8 +1,6 @@
 name: HV5 production neural hybrid benchmark
 
 on:
-  push:
-    branches: [ experiment/hybrid-v02-production-bench ]
   workflow_dispatch:
 
 permissions:
