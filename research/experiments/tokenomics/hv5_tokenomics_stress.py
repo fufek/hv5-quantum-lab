@@ -133,7 +133,7 @@ def write_outputs(cases: list[dict], out_dir: Path) -> None:
               "community_unreleased", "creator_profit_share_accrued", "loss_months",
               "positive_profit_months"]
     with (out_dir / "tokenomics_stress_matrix.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(compact)
     max_creator = max(cases, key=lambda x: x["creator_profit_share_accrued"])
