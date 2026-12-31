@@ -1,6 +1,8 @@
 name: GNN Transfer and Initialization v0.3
 
 on:
+  push:
+    branches: [ experiment/gnn-transfer-init-v03 ]
   workflow_dispatch:
 
 permissions:
