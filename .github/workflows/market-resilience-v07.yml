@@ -1,0 +1,38 @@
+name: Market resilience v0.7
+on:
+  push:
+    branches: [experiment/tokenomics-market-resilience-v07]
+    paths:
+      - research/experiments/tokenomics/*market_resilience_v07.py
+      - .github/workflows/market-resilience-v07.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_market_resilience_v07
+        working-directory: research/experiments/tokenomics
+      - run: |
+          python - <<'PY'
+          import csv, itertools
+          from market_resilience_v07 import simulate, sell_waves
+          with open('market-resilience-v07.csv','w') as f:
+              w=csv.writer(f)
+              w.writerow(['demand','concentration','shock','depth','offered','sold','unsold','proceeds','last_price'])
+              for demand,c,shock,depth in itertools.product((0,100,500,1000),(.1,.5,.9),(0,.5,1),(500,1000,5000)):
+                  waves=sell_waves(10000,10,c,4,shock)
+                  r=simulate(waves,0,demand,1,depth)
+                  w.writerow([demand,c,shock,depth,sum(waves),r.sold,r.unsold,r.proceeds,r.last_price])
+          PY
+        working-directory: research/experiments/tokenomics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-resilience-v07
+          path: research/experiments/tokenomics/market-resilience-v07.csv
+          retention-days: 30
