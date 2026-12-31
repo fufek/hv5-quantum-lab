@@ -1,17 +1,30 @@
-name: Tokenomics Simulator v0.1
+name: Tokenomics Simulator v0.2
 on:
   workflow_dispatch:
     inputs:
-      scenario:
-        description: Simulation scenario
-        required: true
-        default: base
-        type: choice
-        options: [low, base, high]
       months:
         description: Months to simulate
         required: true
         default: "60"
+        type: string
+      monthly_revenue:
+        description: Abstract monthly revenue units (not real currency)
+        required: true
+        default: "0"
+        type: string
+      monthly_operating_costs:
+        description: Abstract monthly operating cost units
+        required: true
+        default: "0"
+        type: string
+      creator_profit_share_percent:
+        description: Hypothetical creator share of positive net profit (0-100)
+        required: true
+        default: "0"
+        type: string
+      creator_profit_share_cap:
+        description: Optional cumulative cap in abstract units; leave empty for no cap
+        required: false
         type: string
   push:
     branches: [experiment/tokenomics-simulator-v01]
@@ -29,12 +42,27 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s research/experiments/tokenomics -p 'test_*.py'
       - name: Run low, base, and high simulations
+        env:
+          MONTHS: ${{ inputs.months || '60' }}
+          REVENUE: ${{ inputs.monthly_revenue || '0' }}
+          COSTS: ${{ inputs.monthly_operating_costs || '0' }}
+          CREATOR_SHARE: ${{ inputs.creator_profit_share_percent || '0' }}
+          CREATOR_CAP: ${{ inputs.creator_profit_share_cap || '' }}
         run: |
+          set -euo pipefail
           for scenario in low base high; do
-            python research/experiments/tokenomics/hv5_tokenomics_simulator.py --scenario "$scenario" --months "${{ inputs.months || '60' }}" --out-dir "tokenomics-v01-results/$scenario"
+            args=(--scenario "$scenario" --months "$MONTHS"
+              --monthly-revenue "$REVENUE"
+              --monthly-operating-costs "$COSTS"
+              --creator-profit-share-percent "$CREATOR_SHARE"
+              --out-dir "tokenomics-v02-results/$scenario")
+            if [ -n "$CREATOR_CAP" ]; then
+              args+=(--creator-profit-share-cap "$CREATOR_CAP")
+            fi
+            python research/experiments/tokenomics/hv5_tokenomics_simulator.py "${args[@]}"
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: tokenomics-simulator-v01-results
-          path: tokenomics-v01-results/
+          name: tokenomics-simulator-v02-results
+          path: tokenomics-v02-results/
           retention-days: 30
