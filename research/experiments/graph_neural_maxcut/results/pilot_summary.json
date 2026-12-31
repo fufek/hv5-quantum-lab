@@ -1,0 +1,38 @@
+{
+  "schema": "hv5.gnn_maxcut.summary.v1",
+  "status": "pilot_negative",
+  "environment": "local CPU PyTorch 2.10.0+cpu; temporary equivalent HV5 generator",
+  "n": 12,
+  "epochs": 30,
+  "model_seeds": [
+    7,
+    13,
+    29
+  ],
+  "train_graph_seeds": [
+    0,
+    15
+  ],
+  "test_graph_seeds": [
+    100,
+    109
+  ],
+  "mean_ratio": {
+    "erdos_renyi": {
+      "gnn": 0.5858,
+      "random": 0.5856,
+      "greedy": 0.9272
+    },
+    "barabasi_albert": {
+      "gnn": 0.7658,
+      "random": 0.5449,
+      "greedy": 0.9131
+    },
+    "bipartite": {
+      "gnn": 0.558,
+      "random": 0.5091,
+      "greedy": 1
+    }
+  },
+  "raw_results": "not archived; rerun script for per-instance JSON"
+}
