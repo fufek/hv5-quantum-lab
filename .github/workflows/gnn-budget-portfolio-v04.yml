@@ -1,6 +1,8 @@
 name: GNN Budget-Matched Portfolio v0.4
 
 on:
+  push:
+    branches: [ experiment/gnn-budget-portfolio-v04 ]
   workflow_dispatch:
 
 permissions:
