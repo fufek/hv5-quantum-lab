@@ -46,10 +46,10 @@ jobs:
       - name: Run low, base, and high simulations
         env:
           MONTHS: ${{ inputs.months || '60' }}
-          REVENUE: ${{ inputs.monthly_revenue || '0' }}
-          COSTS: ${{ inputs.monthly_operating_costs || '0' }}
-          CREATOR_SHARE: ${{ inputs.creator_profit_share_percent || '0' }}
-          CREATOR_CAP: ${{ inputs.creator_profit_share_cap || '' }}
+          REVENUE: ${{ inputs.monthly_revenue || '10000' }}
+          COSTS: ${{ inputs.monthly_operating_costs || '8000' }}
+          CREATOR_SHARE: ${{ inputs.creator_profit_share_percent || '5' }}
+          CREATOR_CAP: ${{ inputs.creator_profit_share_cap || '5000' }}
         run: |
           set -euo pipefail
           for scenario in low base high; do
