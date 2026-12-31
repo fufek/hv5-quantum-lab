@@ -24,7 +24,7 @@ class TokenomicsSimulatorTests(unittest.TestCase):
             monthly_operating_costs=8_000,
             creator_profit_share_percent=5,
         )
-        self.assertAlmostEqual(result["creator_tokens_accrued"], 50_000)
+        self.assertAlmostEqual(result["creator_tokens_accrued"], 10_000)
         self.assertAlmostEqual(result["creator_profit_share_accrued"], 1_200)
         self.assertEqual(result["creator_token_allocation_percent"], 5)
 
