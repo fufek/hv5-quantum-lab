@@ -1,0 +1,37 @@
+name: Market dynamics v0.8
+on:
+  push:
+    branches: [experiment/tokenomics-market-dynamics-v08]
+    paths:
+      - research/experiments/tokenomics/*market_dynamics_v08.py
+      - .github/workflows/market-dynamics-v08.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dynamics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_market_dynamics_v08
+        working-directory: research/experiments/tokenomics
+      - run: |
+          python - <<'PY'
+          import csv, itertools
+          from market_dynamics_v08 import simulate, make_waves
+          with open('market-dynamics-v08.csv','w') as f:
+              w=csv.writer(f)
+              w.writerow(['base_demand','elasticity','concentration','shock_fraction','depth','sold','backlog','proceeds','last_price','periods_to_clear'])
+              for demand,e,c,shock,depth in itertools.product((0,100,500,1000),(0,.5,1.5),(.1,.5,.9),(0,.5,1),(500,1000,5000)):
+                  r=simulate(make_waves(10000,10,c,shock),demand,depth,e,36)
+                  w.writerow([demand,e,c,shock,depth,r.sold,r.backlog,r.proceeds,r.last_price,r.periods_to_clear])
+          PY
+        working-directory: research/experiments/tokenomics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-dynamics-v08
+          path: research/experiments/tokenomics/market-dynamics-v08.csv
+          retention-days: 30
