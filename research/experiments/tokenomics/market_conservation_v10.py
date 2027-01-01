@@ -39,10 +39,12 @@ def _affordable_fill(sold, wanted, cash, depth, initial_price, impact):
 def simulate(waves, base_demand, depth, *, seed=1, volatility=.25,
              response_lag=1, buyer_cash=10000.0, monthly_budget=1000.0,
              elasticity=1.0, periods=36, initial_price=1.0, impact=.1):
-    values = (base_demand, volatility, buyer_cash, monthly_budget, elasticity, initial_price, impact)
+    values = (base_demand, depth, volatility, buyer_cash, monthly_budget, elasticity, initial_price, impact)
     if (any(not math.isfinite(x) for x in values) or base_demand < 0 or depth <= 0
-        or volatility < 0 or response_lag < 0 or buyer_cash < 0 or monthly_budget < 0
-        or elasticity < 0 or periods < 1 or initial_price <= 0 or impact < 0):
+        or volatility < 0 or not isinstance(response_lag, int) or isinstance(response_lag, bool) or response_lag < 0
+        or buyer_cash < 0 or monthly_budget < 0 or elasticity < 0
+        or not isinstance(periods, int) or isinstance(periods, bool) or periods < 1
+        or initial_price <= 0 or impact < 0):
         raise ValueError("invalid parameters")
     if any((not math.isfinite(x) or x < 0) for x in waves):
         raise ValueError("invalid sell wave")
