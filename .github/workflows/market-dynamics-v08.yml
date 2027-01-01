@@ -5,6 +5,10 @@ on:
     paths:
       - research/experiments/tokenomics/*market_dynamics_v08.py
       - .github/workflows/market-dynamics-v08.yml
+  pull_request:
+    paths:
+      - research/experiments/tokenomics/*market_dynamics_v08.py
+      - .github/workflows/market-dynamics-v08.yml
   workflow_dispatch:
 permissions:
   contents: read
