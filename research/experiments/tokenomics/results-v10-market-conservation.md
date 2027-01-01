@@ -7,9 +7,9 @@ Base snapshot: v0.9 commit `b13e6858feec06052e776c84c3afb134a9246e85`
 Research-only correction of the v0.9 market accounting. Buyer spend and seller proceeds now use the same integrated exponential price-impact curve. Affordable fill is solved against that curve, so buyers cannot spend more than available cash. The report explicitly accounts for all offered supply, including repeated whale-shock waves.
 
 ## Local verification
-- 10 unit-test cases passed in local Python execution (10 passed, 0 failures, 0 errors).
+- 10 unit-test methods passed in a local rerun after review hardening (10 passed, 0 failures, 0 errors), including four additional invalid-parameter assertions.
 - Checks: seeded reproducibility; buyer-spend/seller-proceeds conservation; cash affordability; zero capital; delayed response; zero demand; total supply accounting; impact-curve integral; zero-impact linear case; invalid inputs.
-- The model and tests were locally reproduced from the committed v0.10 implementation. GitHub Actions has not yet been observed for this branch; do not describe this as CI-verified.
+- Independent review found missing validation for non-finite depth and non-integer period/lag values. These inputs are now rejected and regression assertions were added. The updated model and tests were rerun locally. GitHub Actions has not yet been observed for this branch; do not describe this as CI-verified.
 
 ## 1,536-case stress matrix
 Cartesian product: 2 seeds × 4 demand levels × 3 volatility levels × 2 response lags × 2 initial cash levels × 2 monthly budgets × 2 concentration levels × 2 shock fractions × 2 impact depths = 1,536 scenarios. Each case runs up to 36 periods.
