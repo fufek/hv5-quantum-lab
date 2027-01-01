@@ -1,0 +1,41 @@
+name: Market conservation v0.10
+on:
+  push:
+    branches: [experiment/tokenomics-market-conservation-v10]
+    paths:
+      - research/experiments/tokenomics/*market_conservation_v10.py
+      - research/experiments/tokenomics/test_market_conservation_v10.py
+      - .github/workflows/market-conservation-v10.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conservation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        working-directory: research/experiments/tokenomics
+        run: python -m unittest -v test_market_conservation_v10
+      - name: Run 1,536-case matrix
+        working-directory: research/experiments/tokenomics
+        run: |
+          python - <<'PY'
+          import csv, itertools
+          from market_conservation_v10 import simulate, repeated_waves
+          fields = ['seed','demand','volatility','lag','initial_cash','monthly_budget','concentration','shock_fraction','depth','offered','sold','backlog','buyer_spend','seller_proceeds','ending_price','ending_cash','clear_period']
+          with open('market-conservation-v10.csv','w',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
+              for seed,d,v,lag,cash,budget,conc,shock,depth in itertools.product((7,19),(0,100,500,1000),(0,.25,.75),(0,2),(0,10000),(0,1000),(.1,.9),(0,.5),(1000,5000)):
+                  waves=repeated_waves(10000,24,conc,shock,6)
+                  r=simulate(waves,d,depth,seed=seed,volatility=v,response_lag=lag,buyer_cash=cash,monthly_budget=budget,periods=36)
+                  w.writerow(dict(zip(fields,[seed,d,v,lag,cash,budget,conc,shock,depth,r.total_offered,r.sold,r.backlog,r.buyer_spend,r.proceeds,r.ending_price,r.buyer_cash,r.periods_to_clear])))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-conservation-v10
+          path: research/experiments/tokenomics/market-conservation-v10.csv
+          retention-days: 30
