@@ -1,0 +1,41 @@
+name: Market stochastic v0.9
+on:
+  push:
+    branches: [experiment/tokenomics-market-stochastic-v09]
+    paths:
+      - research/experiments/tokenomics/*market_stochastic_v09.py
+      - .github/workflows/market-stochastic-v09.yml
+  pull_request:
+    paths:
+      - research/experiments/tokenomics/*market_stochastic_v09.py
+      - .github/workflows/market-stochastic-v09.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stochastic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_market_stochastic_v09
+        working-directory: research/experiments/tokenomics
+      - run: |
+          python - <<'PY'
+          import csv, itertools
+          from market_stochastic_v09 import simulate, repeated_waves
+          with open('market-stochastic-v09.csv','w') as f:
+              w=csv.writer(f)
+              w.writerow(['seed','demand','volatility','lag','initial_cash','monthly_budget','concentration','shock_fraction','depth','sold','backlog','proceeds','ending_price','ending_cash','clear_period'])
+              for seed,d,v,lag,cash,budget,conc,shock,depth in itertools.product((7,19),(0,100,500,1000), (0,.25,.75),(0,2),(0,10000),(0,1000),(.1,.9),(0,.5),(1000,5000)):
+                  r=simulate(repeated_waves(10000,24,conc,shock,6),d,depth,seed=seed,volatility=v,response_lag=lag,buyer_cash=cash,monthly_budget=budget,periods=36)
+                  w.writerow([seed,d,v,lag,cash,budget,conc,shock,depth,r.sold,r.backlog,r.proceeds,r.ending_price,r.buyer_cash,r.periods_to_clear])
+          PY
+        working-directory: research/experiments/tokenomics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-stochastic-v09
+          path: research/experiments/tokenomics/market-stochastic-v09.csv
+          retention-days: 30
