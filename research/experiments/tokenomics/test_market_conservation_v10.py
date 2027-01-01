@@ -56,6 +56,12 @@ class ConservationTests(unittest.TestCase):
                 simulate(*args)
         with self.assertRaises(ValueError):
             repeated_waves(100, 12, 1.2, .5, 3)
+        for kwargs in ({"depth": float("nan")}, {"depth": float("inf")},
+                       {"periods": 1.5}, {"response_lag": 0.5}):
+            params = {"waves": [1], "base_demand": 1, "depth": 100}
+            params.update(kwargs)
+            with self.assertRaises(ValueError):
+                simulate(**params)
 
 if __name__ == "__main__":
     unittest.main()
